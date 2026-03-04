@@ -16,21 +16,76 @@
             font-size: 40px;    
         }
     }
-    .dev-name--wrapper {
-        margin-top: -10px;
-        font-size: 30px;
+
+    .dev-team--wrapper  {
+        display: flex;
+        margin-top:100px;
+        .dev--wrapper  {
+            .dev-photo--wrapper {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                img {
+                    width: 200px;
+                    height: 200px;
+                    border-radius: 50%;
+                    object-fit: cover;
+                }
+            }
+            .dev-name--wrapper {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 30px;
+                p {
+                    margin-bottom: 0px;
+                }
+            }
+            .dev-block  {
+                display:flex;
+                align-items:center;
+                justify-content: center;
+                flex-direction: column;
+                width: 600px;
+                padding-left: 50px;
+                padding-right: 50px;
+                margin-top:20px;
+                .dev-block--title {
+                    font-size: 25px;
+                }
+                .dev-block--content {
+                    font-size: 18px;
+                    align-items: center;
+                    width: 100%;
+                    margin-top:-20px;
+                    margin-bottom:-20px;
+                    ul {
+                        li {
+                            margin: 20px;
+                            list-style-type: none;
+                        }
+                    }
+                }
+            }
+            .dev-abilities--wrapper {
+                // margin-top:20px;        
+            }
+        }
     }
-    .dev-abilities--wrapper {
-        display:flex;
-        align-items:center;
+    .dev-why-spoons--wrapper {
+        display: flex;
+        align-items: center;
         justify-content: center;
         flex-direction: column;
-        margin-top:20px;
-        .dev-abilities--title {
+        margin-top: 100px;
+        max-width: 1000px;
+        .dev-why-spoons--title {
             font-size: 25px;
         }
-        .dev-abilities--content {
+        .dev-why-spoons--content {
             font-size: 18px;
+            align-items: center;
+            width: 100%;
             ul {
                 li {
                     margin: 20px;
@@ -38,6 +93,5 @@
                 }
             }
         }
-        
     }
 }
