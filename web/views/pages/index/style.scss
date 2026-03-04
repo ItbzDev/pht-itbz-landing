@@ -23,7 +23,7 @@
         display: flex;
         gap: 60px;
         margin-top: 80px;
-        align-items: flex-start;
+        align-items: stretch;
 
         .dev--wrapper {
             background-color: rgba(255, 255, 255, 0.05);
@@ -117,7 +117,8 @@
         justify-content: center;
         flex-direction: column;
         margin-top: 80px;
-        max-width: 900px;
+        width: calc(460px * 2 + 60px);
+        max-width: 100%;
         background-color: rgba(255, 255, 255, 0.05);
         border: 1px solid rgba(255, 255, 255, 0.18);
         border-radius: 16px;
