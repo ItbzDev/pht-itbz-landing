@@ -1,0 +1,24 @@
+
+<div 
+{% if id %}
+    id="{{ id }}"
+{% endif %}
+
+{% if class %}
+    class="{{ class }}"
+{% endif %}
+
+{% for clave,val in attr %}
+    {{ clave }}="{{ val|raw }}"
+{% endfor %}
+
+>
+    {% for child in childs %}
+        {{ child|raw }}
+    {% endfor %}   
+
+    {% if text_content %}
+        {{ text_content }}
+    {% endif %}
+
+</div>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=UA-47003223-9"></script>
+		<script>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag('js', new Date());
+
+			gtag('config', 'UA-47003223-9');
+		</script>
+		
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="application-name" content="Phorza"/>
+		<meta name="robots" content="noodp" />
+		<meta name="msapplication-tooltip" content="Aplicación montada sobre el framework PHP Phorza"/>
+		<meta name="msapplication-starturl" content="https://www.my-phorz-app.com"/>
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		{% if _ARTICLE_TITLE %}
+			<title>{{ _ARTICLE_TITLE }} - My Phorza App</title>
+			<meta name="title" content="{{ _ARTICLE_TITLE }} - My Phorza App"/>
+		{% endif %}
+		{% if _ARTICLE_METAS %}
+			{% for meta, value in _ARTICLE_METAS %}
+				<meta name="{{ meta }}" content="{{ value }}"/>
+				{% if meta == 'title' %}
+					<title>{{ value }} - My Phorza App</title>	
+				{% endif %}
+			{% endfor %}
+		{% endif %}
+	</head>
+
+	<body>
+
+		<div class="article-content-wrapper">
+			<div class="container main-article-container">
+            	{{ _ARTICLE_CONTENT|raw }}
+			</div>
+		</div>
+
+        {% if _ARTICLE_CODE_PLUGIN %}
+		    {{ _ARTICLE_CODE_PLUGIN|raw }}
+        {% endif %}
+
+	</body>
+
+</html>

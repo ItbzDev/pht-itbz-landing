@@ -1,0 +1,9 @@
+<input class="btn{% if class %} {{ class }}{% endif %}"
+
+    {% if id %}
+        id="{{ id }}"
+    {% endif %}
+
+    type="submit"
+    value="{{ value }}"
+/>

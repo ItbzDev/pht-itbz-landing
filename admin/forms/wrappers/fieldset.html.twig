@@ -1,0 +1,9 @@
+
+<fieldset>
+    {% if legend %}
+        <legend>{{ legend }}</legend>
+    {% endif %}
+    {% for child in childs %}
+        {{ child|raw }}
+    {% endfor %}   
+</fieldset>

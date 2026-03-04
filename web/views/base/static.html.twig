@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+
+	<head>
+		
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<meta name="application-name" content="Phorza"/>
+		<meta name="robots" content="noodp" />
+		<meta name="msapplication-tooltip" content="Aplicación montada sobre el framework PHP Phorza"/>
+		<meta name="msapplication-starturl" content="https://www.my-phorz-app.com"/>
+		<meta name="apple-mobile-web-app-capable" content="yes">
+		{% if _STATIC_TITLE %}
+			<title>{{ _STATIC_TITLE }} - My Phorza App</title>
+			<meta name="title" content="{{ _STATIC_TITLE }} - My Phorza App"/>
+		{% endif %}
+		{% if _STATIC_METAS %}
+			{% for meta, value in _STATIC_METAS %}
+				<meta name="{{ meta }}" content="{{ value }}"/>
+				{% if meta == 'title' %}
+					<title>{{ value }} - My Phorza App</title>	
+				{% endif %}
+			{% endfor %}
+		{% endif %}
+
+	</head>
+
+	<body>
+
+		<div class="static-content-wrapper">
+			<div class="container main-static-container">
+            	{{ _STATIC_CONTENT|raw }}
+			</div>
+		</div>
+
+		{% if _STATIC_CODE_PLUGIN %}
+		    {{ _STATIC_CODE_PLUGIN|raw }}
+        {% endif %}
+
+	</body>
+
+</html>

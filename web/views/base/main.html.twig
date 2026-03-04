@@ -1,0 +1,19 @@
+<!doctype html>
+
+{% set _CSS_VERSION = 1 %}
+
+<html>
+    <head>
+        <link rel="stylesheet" type="text/css" href="{{ res('css/compiled/style.css') }}?{{ _CSS_VERSION }}"/>
+    </head>
+
+    <body>
+        <div class="main-page-wrapper" data-page="{{ _PAGE }}">
+            {% include _PAGE_PATH ~ 'content.html.twig' %}
+        </div>
+
+        {% include _PAGE_PATH ~ 'js.html.twig' %}
+
+    </body>
+
+</html>

@@ -1,0 +1,22 @@
+    <input class="phorza-form-control phorza-input-hidden{% if class %} {{ class }}{% endif %}"
+    {% if id %}
+        id="{{ id }}"
+    {% endif %}
+
+    type="hidden"
+
+    {% if name %}
+        name="{{ name }}"
+    {% endif %}
+
+    {% if value is not null %}
+        value="{{ value }}"
+    {% else %}
+        value=""
+    {% endif %}
+
+    {% for clave,val in attr %}
+        {{ clave }}="{{ val|raw }}"
+    {% endfor %}
+
+    />

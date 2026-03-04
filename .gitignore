@@ -1,0 +1,12 @@
+*/res/gulp/node_modules
+*/res/gulp/package-lock.json
+*/res/css/compiled/*
+!*/res/css/compiled/.keepme
+*/views/statics/*
+!*/views/statics/.keepme
+*/res/statics/img/*
+!*/res/statics/img/.keepme
+*/views/articles/*
+!*/views/articles/.keepme
+*/res/articles/img/*
+!*/res/articles/img/.keepme

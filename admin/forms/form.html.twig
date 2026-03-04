@@ -1,0 +1,24 @@
+<form 
+    {% if id %} 
+        id="{{ id }}" 
+    {% endif %} 
+    
+    data-formnum="{{ form_number }}"
+    class="phorza-form phorza-form-{{ form_number }}{% if class %} {{ class }}{% endif %}"
+
+    {% if action %}
+        action="{{ action }}"
+    {% endif %}
+
+    {% if method %}
+        method="{{ method }}"
+    {% endif %}
+
+    {% for clave,val in attr %}
+        {{ clave }}="{{ val }}"
+    {% endfor %}
+> {# END form #}
+    {% for child in childs %}
+        {{ child|raw }}
+    {% endfor %}    
+</form>

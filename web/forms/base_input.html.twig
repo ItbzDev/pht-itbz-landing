@@ -1,0 +1,30 @@
+{% if label != false and name != false %}
+    <label for="{{ name }}">{{ label }}</label>
+{% endif %}
+
+<input 
+{% if id %}
+    id="{{ id }}"
+{% endif %}
+
+{% if class %}
+    class="{{ class }}"
+{% endif %}
+
+{% if type %}
+    type="{{ type }}"
+{% endif %}
+
+{% if name %}
+    name="{{ name }}"
+{% endif %}
+
+{% if value %}
+    value="{{ value }}"
+{% endif %}
+
+{% for clave,val in attr %}
+    {{ clave }}="{{ val }}"
+{% endfor %}
+
+/>

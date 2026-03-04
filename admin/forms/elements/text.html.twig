@@ -1,0 +1,35 @@
+<div class="input-field{% if class %} {{ class }}{% endif %}">
+
+    {% if label != false %}
+        {{ _LABEL_CODE|raw }}
+    {% endif %}
+
+    <input 
+    {% if id %}
+        id="{{ id }}"
+    {% else %}
+        id="{{ name }}"
+    {% endif %}
+
+    type="text"
+
+    {% if name %}
+        name="{{ name }}"
+    {% endif %}
+
+    {% if value is not null %}
+        value="{{ value }}"
+    {% else %}
+        value=""
+    {% endif %}
+
+    {% for clave,val in attr %}
+        {{ clave }}="{{ val|raw }}"
+    {% endfor %}
+
+    />
+    {% if help != false %}
+        <span class="phorza-help-block">{{ help }}</span>
+    {% endif %}
+
+</div>
