@@ -1,4 +1,5 @@
 // Page styles here
+
 .main-page--wrapper[data-page=index] {
     display: flex;
     align-items: center;
@@ -56,6 +57,26 @@
                 }
             }
 
+            .dev-linkedin--wrapper {
+                display: flex;
+                justify-content: center;
+                margin-top: 10px;
+                margin-bottom: 4px;
+                a {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    color: lighten($COLOR_ACCENT, 10%);
+                    text-decoration: none;
+                    font-size: 13px;
+                    opacity: 0.75;
+                    transition: opacity 0.2s;
+                    &:hover {
+                        opacity: 1;
+                    }
+                }
+            }
+
             .dev-block {
                 display: flex;
                 align-items: center;
@@ -65,10 +86,10 @@
                 margin-top: 28px;
 
                 .dev-block--title {
-                    font-size: 11px;
+                    font-size: 15px;
                     text-transform: uppercase;
                     letter-spacing: 2.5px;
-                    color: rgba(255, 255, 255, 0.45);
+                    color: rgba(255, 255, 255, 0.65);
                     border-bottom: 1px solid rgba(255, 255, 255, 0.12);
                     width: 100%;
                     text-align: center;
@@ -80,7 +101,7 @@
                 }
 
                 .dev-block--content {
-                    font-size: 15px;
+                    font-size: 18px;
                     width: 100%;
                     color: rgba(255, 255, 255, 0.8);
                     p {
@@ -101,10 +122,10 @@
                     display: inline-block;
                     background-color: darken($COLOR_ACCENT, 10%);
                     border: 1px solid $COLOR_ACCENT;
-                    color: $COLOR_WHITE;
+                    color: #ffffff;
                     padding: 5px 14px;
                     border-radius: 999px;
-                    font-size: 13px;
+                    font-size: 14px;
                     white-space: nowrap;
                 }
             }
@@ -125,10 +146,10 @@
         padding: 40px 60px;
 
         .dev-why-spoons--title {
-            font-size: 11px;
+            font-size: 24px;
             text-transform: uppercase;
             letter-spacing: 2.5px;
-            color: rgba(255, 255, 255, 0.45);
+            color: rgba(255, 255, 255, 0.65);
             border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             width: 100%;
             text-align: center;
@@ -140,7 +161,7 @@
         }
 
         .dev-why-spoons--content {
-            font-size: 15px;
+            font-size: 18px;
             color: rgba(255, 255, 255, 0.8);
             p {
                 line-height: 1.75;
