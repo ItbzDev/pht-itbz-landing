@@ -16,8 +16,30 @@ body {
         z-index: 1000;
         height: $HEADER_HEIGHT;
         border-bottom: 1px solid $COLOR_TEXT;
+        display: flex;
+        align-items: center;
+        padding: 0 40px;
+        gap: 30px;
+        #spoons-logo--link {
+            display: flex;
+            align-items: center;
+        }
         #spoons-logo {
-            max-height: 100%;
+            max-height: 120px;
+        }
+        #spoons-playstore--link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: $COLOR_TEXT;
+            text-decoration: none;
+            font-size: 14px;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+            &:hover {
+                opacity: 1;
+                color: $COLOR_ACCENT;
+            }
         }
     }
     .main-page--wrapper {
