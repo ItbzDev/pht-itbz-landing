@@ -1,96 +1,150 @@
 // Page styles here
 .main-page--wrapper[data-page=index] {
-    display:flex;
-    align-items:center;
+    display: flex;
+    align-items: center;
     justify-content: center;
     flex-direction: column;
+    padding-bottom: 80px;
+
     .spoons-logo--wrapper {
         display: flex;
-        align-items:center;
+        align-items: center;
         justify-content: center;
         flex-direction: column;
         img {
             height: 350px;
         }
         .logo-text--wrapper {
-            font-size: 40px;    
+            font-size: 40px;
         }
     }
 
-    .dev-team--wrapper  {
+    .dev-team--wrapper {
         display: flex;
-        margin-top:100px;
-        .dev--wrapper  {
+        gap: 60px;
+        margin-top: 80px;
+        align-items: flex-start;
+
+        .dev--wrapper {
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 16px;
+            padding: 40px 30px;
+            width: 460px;
+
             .dev-photo--wrapper {
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 img {
-                    width: 200px;
-                    height: 200px;
+                    width: 180px;
+                    height: 180px;
                     border-radius: 50%;
                     object-fit: cover;
+                    box-shadow: 0 0 0 4px $COLOR_ACCENT, 0 0 0 8px rgba(123, 110, 246, 0.2);
                 }
             }
+
             .dev-name--wrapper {
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                font-size: 30px;
+                font-size: 26px;
+                margin-top: 24px;
                 p {
-                    margin-bottom: 0px;
+                    margin-bottom: 0;
                 }
             }
-            .dev-block  {
-                display:flex;
-                align-items:center;
+
+            .dev-block {
+                display: flex;
+                align-items: center;
                 justify-content: center;
                 flex-direction: column;
-                width: 600px;
-                padding-left: 50px;
-                padding-right: 50px;
-                margin-top:20px;
+                padding: 0 10px;
+                margin-top: 28px;
+
                 .dev-block--title {
-                    font-size: 25px;
-                }
-                .dev-block--content {
-                    font-size: 18px;
-                    align-items: center;
+                    font-size: 11px;
+                    text-transform: uppercase;
+                    letter-spacing: 2.5px;
+                    color: rgba(255, 255, 255, 0.45);
+                    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
                     width: 100%;
-                    margin-top:-20px;
-                    margin-bottom:-20px;
-                    ul {
-                        li {
-                            margin: 20px;
-                            list-style-type: none;
-                        }
+                    text-align: center;
+                    padding-bottom: 10px;
+                    margin-bottom: 18px;
+                    p {
+                        margin-bottom: 0;
+                    }
+                }
+
+                .dev-block--content {
+                    font-size: 15px;
+                    width: 100%;
+                    color: rgba(255, 255, 255, 0.8);
+                    p {
+                        line-height: 1.75;
+                        margin: 0;
                     }
                 }
             }
-            .dev-abilities--wrapper {
-                // margin-top:20px;        
+
+            .dev-abilities--content {
+                display: flex !important;
+                flex-wrap: wrap;
+                gap: 8px;
+                justify-content: center;
+                width: 100%;
+
+                .tech-badge {
+                    display: inline-block;
+                    background-color: darken($COLOR_ACCENT, 10%);
+                    border: 1px solid $COLOR_ACCENT;
+                    color: $COLOR_WHITE;
+                    padding: 5px 14px;
+                    border-radius: 999px;
+                    font-size: 13px;
+                    white-space: nowrap;
+                }
             }
         }
     }
+
     .dev-why-spoons--wrapper {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-direction: column;
-        margin-top: 100px;
-        max-width: 1000px;
+        margin-top: 80px;
+        max-width: 900px;
+        background-color: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.18);
+        border-radius: 16px;
+        padding: 40px 60px;
+
         .dev-why-spoons--title {
-            font-size: 25px;
-        }
-        .dev-why-spoons--content {
-            font-size: 18px;
-            align-items: center;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2.5px;
+            color: rgba(255, 255, 255, 0.45);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
             width: 100%;
-            ul {
-                li {
-                    margin: 20px;
-                    list-style-type: none;
-                }
+            text-align: center;
+            padding-bottom: 10px;
+            margin-bottom: 18px;
+            p {
+                margin-bottom: 0;
+            }
+        }
+
+        .dev-why-spoons--content {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.8);
+            p {
+                line-height: 1.75;
+                margin: 0;
+                text-align: center;
             }
         }
     }
