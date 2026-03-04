@@ -1,7 +1,43 @@
 // Page styles here
-.main-page-wrapper[data-page=index] {
-    .hello-world  {
-        margin:auto;
-        color:blue;
+.main-page--wrapper[data-page=index] {
+    display:flex;
+    align-items:center;
+    justify-content: center;
+    flex-direction: column;
+    .spoons-logo--wrapper {
+        display: flex;
+        align-items:center;
+        justify-content: center;
+        flex-direction: column;
+        img {
+            height: 350px;
+        }
+        .logo-text--wrapper {
+            font-size: 40px;    
+        }
+    }
+    .dev-name--wrapper {
+        margin-top: -10px;
+        font-size: 30px;
+    }
+    .dev-abilities--wrapper {
+        display:flex;
+        align-items:center;
+        justify-content: center;
+        flex-direction: column;
+        margin-top:20px;
+        .dev-abilities--title {
+            font-size: 25px;
+        }
+        .dev-abilities--content {
+            font-size: 18px;
+            ul {
+                li {
+                    margin: 20px;
+                    list-style-type: none;
+                }
+            }
+        }
+        
     }
 }

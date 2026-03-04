@@ -1,4 +1,24 @@
-#phorza-logo {
-    margin:auto;
-    width:300px;
+$COLOR_BACKGROUND: #18191d;
+$COLOR_TEXT: #ffffff;
+$HEADER_HEIGHT: 150px;
+
+body {
+    background-color: $COLOR_BACKGROUND;
+    color: $COLOR_TEXT;
+    .main-header--wrapper {
+        background-color: $COLOR_BACKGROUND;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        height: $HEADER_HEIGHT;
+        border-bottom: 1px solid $COLOR_TEXT;
+        #spoons-logo {
+            max-height: 100%;
+        }
+    }
+    .main-page--wrapper {
+        margin-top: $HEADER_HEIGHT;
+    }
 }

@@ -8,7 +8,12 @@
     </head>
 
     <body>
-        <div class="main-page-wrapper" data-page="{{ _PAGE }}">
+
+        <div class="main-header--wrapper">
+            {% include 'blocks/header.html.twig' %}
+        </div>
+
+        <div class="main-page--wrapper" data-page="{{ _PAGE }}">
             {% include _PAGE_PATH ~ 'content.html.twig' %}
         </div>
 
