@@ -27,6 +27,20 @@ body {
         #spoons-logo {
             max-height: 120px;
         }
+        #spoons-github--link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: $COLOR_TEXT;
+            text-decoration: none;
+            font-size: 14px;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+            &:hover {
+                opacity: 1;
+                color: $COLOR_ACCENT;
+            }
+        }
         #spoons-playstore--link {
             display: flex;
             align-items: center;
