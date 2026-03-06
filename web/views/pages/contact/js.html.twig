@@ -1,15 +1,43 @@
 <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 (function () {
-    const form     = document.getElementById('contact-form');
-    const feedback = document.getElementById('contact-feedback');
+    const form      = document.getElementById('contact-form');
     const submitBtn = document.getElementById('contact-submit');
+    const modal     = document.getElementById('contact-modal');
+    const modalIcon = document.getElementById('contact-modal-icon');
+    const modalTitle   = document.getElementById('contact-modal-title');
+    const modalMessage = document.getElementById('contact-modal-message');
+    const modalClose   = document.getElementById('contact-modal-close');
+
+    function showModal(type, message) {
+        const isSuccess = type === 'success';
+        modal.className = 'contact-modal--overlay contact-modal--' + type;
+        modalIcon.innerHTML = isSuccess
+            ? '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5l-4-4 1.41-1.41L10 13.67l6.59-6.59L18 8.5l-8 8z"/></svg>'
+            : '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>';
+        modalTitle.textContent = isSuccess ? '¡Enviado!' : 'Error';
+        modalMessage.textContent = message;
+        modal.hidden = false;
+        document.body.classList.add('contact-modal--open');
+        modalClose.focus();
+    }
+
+    function closeModal() {
+        modal.hidden = true;
+        document.body.classList.remove('contact-modal--open');
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+        if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && !modal.hidden) closeModal();
+    });
 
     function clearErrors() {
         form.querySelectorAll('.contact-form--error').forEach(el => el.textContent = '');
         form.querySelectorAll('input, textarea').forEach(el => el.classList.remove('is-invalid'));
-        feedback.className = 'contact-form--feedback';
-        feedback.textContent = '';
     }
 
     function showFieldError(fieldName, message) {
@@ -95,20 +123,16 @@
             const json = await response.json().catch(() => ({}));
 
             if (response.ok && (json.success !== false)) {
-                feedback.className = 'contact-form--feedback is-success';
-                feedback.textContent = json.message || '¡Mensaje enviado! Nos pondremos en contacto contigo pronto.';
+                showModal('success', json.message || '¡Mensaje enviado! Nos pondremos en contacto contigo pronto.');
                 form.reset();
                 if (typeof turnstile !== 'undefined') turnstile.reset();
             } else {
-                feedback.className = 'contact-form--feedback is-error';
-                feedback.textContent = json.message || 'Ha ocurrido un error al enviar el mensaje. Por favor, inténtalo de nuevo.';
+                showModal('error', json.message || 'Ha ocurrido un error al enviar el mensaje. Por favor, inténtalo de nuevo.');
             }
         } catch (err) {
-            feedback.className = 'contact-form--feedback is-error';
-            feedback.textContent = 'No se pudo conectar con el servidor. Por favor, inténtalo más tarde.';
+            showModal('error', 'No se pudo conectar con el servidor. Por favor, inténtalo más tarde.');
         } finally {
             setLoading(false);
-            feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
     });
 })();
