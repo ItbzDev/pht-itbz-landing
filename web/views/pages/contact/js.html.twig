@@ -1,0 +1,105 @@
+<script>
+(function () {
+    const form     = document.getElementById('contact-form');
+    const feedback = document.getElementById('contact-feedback');
+    const submitBtn = document.getElementById('contact-submit');
+
+    function clearErrors() {
+        form.querySelectorAll('.contact-form--error').forEach(el => el.textContent = '');
+        form.querySelectorAll('input, textarea').forEach(el => el.classList.remove('is-invalid'));
+        feedback.className = 'contact-form--feedback';
+        feedback.textContent = '';
+    }
+
+    function showFieldError(fieldName, message) {
+        const errorEl = form.querySelector('[data-field="' + fieldName + '"]');
+        const input   = form.querySelector('[name="' + fieldName + '"]');
+        if (errorEl) errorEl.textContent = message;
+        if (input)   input.classList.add('is-invalid');
+    }
+
+    function validate(data) {
+        let valid = true;
+
+        if (!data.name.trim()) {
+            showFieldError('name', 'El nombre es obligatorio.');
+            valid = false;
+        }
+
+        if (!data.email.trim()) {
+            showFieldError('email', 'El correo electrónico es obligatorio.');
+            valid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
+            showFieldError('email', 'Introduce un correo electrónico válido.');
+            valid = false;
+        }
+
+        if (!data.subject.trim()) {
+            showFieldError('subject', 'El asunto es obligatorio.');
+            valid = false;
+        }
+
+        if (!data.message.trim()) {
+            showFieldError('message', 'El mensaje es obligatorio.');
+            valid = false;
+        } else if (data.message.trim().length < 10) {
+            showFieldError('message', 'El mensaje debe tener al menos 10 caracteres.');
+            valid = false;
+        }
+
+        return valid;
+    }
+
+    function setLoading(loading) {
+        submitBtn.disabled = loading;
+        submitBtn.classList.toggle('is-loading', loading);
+    }
+
+    form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        clearErrors();
+
+        const data = {
+            name:    form.querySelector('[name="name"]').value,
+            email:   form.querySelector('[name="email"]').value,
+            subject: form.querySelector('[name="subject"]').value,
+            message: form.querySelector('[name="message"]').value,
+        };
+
+        if (!validate(data)) return;
+
+        setLoading(true);
+
+        const formData = new FormData();
+        formData.append('name',    data.name);
+        formData.append('email',   data.email);
+        formData.append('subject', data.subject);
+        formData.append('message', data.message);
+
+        try {
+            const response = await fetch(form.action || window.location.pathname, {
+                method: 'POST',
+                headers: { 'X-Requested-With': 'XMLHttpRequest' },
+                body: formData,
+            });
+
+            const json = await response.json().catch(() => ({}));
+
+            if (response.ok && (json.success !== false)) {
+                feedback.className = 'contact-form--feedback is-success';
+                feedback.textContent = json.message || '¡Mensaje enviado! Nos pondremos en contacto contigo pronto.';
+                form.reset();
+            } else {
+                feedback.className = 'contact-form--feedback is-error';
+                feedback.textContent = json.message || 'Ha ocurrido un error al enviar el mensaje. Por favor, inténtalo de nuevo.';
+            }
+        } catch (err) {
+            feedback.className = 'contact-form--feedback is-error';
+            feedback.textContent = 'No se pudo conectar con el servidor. Por favor, inténtalo más tarde.';
+        } finally {
+            setLoading(false);
+            feedback.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+    });
+})();
+</script>
