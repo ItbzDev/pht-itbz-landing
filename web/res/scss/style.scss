@@ -93,4 +93,16 @@ body {
             }
         }
     }
+    .article-content--wrapper {
+        .main-article--container {
+            padding: 60px 20px 100px;
+            display: flex;
+            justify-content: center;
+
+            .article-content {
+                width: 100%;
+                max-width: 820px;
+            }
+        }
+    }
 }
