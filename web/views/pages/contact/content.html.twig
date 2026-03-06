@@ -35,6 +35,11 @@
                 <span class="contact-form--error" data-field="message"></span>
             </div>
 
+            <div class="contact-form--group contact-turnstile--wrapper">
+                <div class="cf-turnstile" data-sitekey="{{ captcha_site_key }}" data-theme="dark"></div>
+                <span class="contact-form--error" data-field="captcha"></span>
+            </div>
+
             <div class="contact-form--actions">
                 <button type="submit" id="contact-submit" class="contact-submit--btn">
                     <span class="contact-submit--text">Enviar mensaje</span>

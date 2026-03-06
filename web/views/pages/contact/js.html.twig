@@ -1,3 +1,4 @@
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 <script>
 (function () {
     const form     = document.getElementById('contact-form');
@@ -68,13 +69,21 @@
 
         if (!validate(data)) return;
 
+        const captchaInput = form.querySelector('[name="cf-turnstile-response"]');
+        if (!captchaInput || !captchaInput.value) {
+            const errorEl = form.querySelector('[data-field="captcha"]');
+            if (errorEl) errorEl.textContent = 'Por favor, completa el captcha.';
+            return;
+        }
+
         setLoading(true);
 
         const formData = new FormData();
-        formData.append('name',    data.name);
-        formData.append('email',   data.email);
-        formData.append('subject', data.subject);
-        formData.append('message', data.message);
+        formData.append('name',                  data.name);
+        formData.append('email',                 data.email);
+        formData.append('subject',               data.subject);
+        formData.append('message',               data.message);
+        formData.append('cf-turnstile-response', captchaInput.value);
 
         try {
             const response = await fetch(form.action || window.location.pathname, {
@@ -89,6 +98,7 @@
                 feedback.className = 'contact-form--feedback is-success';
                 feedback.textContent = json.message || '¡Mensaje enviado! Nos pondremos en contacto contigo pronto.';
                 form.reset();
+                if (typeof turnstile !== 'undefined') turnstile.reset();
             } else {
                 feedback.className = 'contact-form--feedback is-error';
                 feedback.textContent = json.message || 'Ha ocurrido un error al enviar el mensaje. Por favor, inténtalo de nuevo.';
