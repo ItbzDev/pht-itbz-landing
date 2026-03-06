@@ -1,0 +1,27 @@
+// Responsive styles here
+
+@media (max-width: 700px) {
+    .main-page--wrapper[data-page=legal] {
+        .legal-card--wrapper {
+            padding: 32px 24px;
+            gap: 32px;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .main-page--wrapper[data-page=legal] {
+        padding: 40px 12px 80px;
+
+        .legal-header--wrapper {
+            .legal-title {
+                font-size: 22px;
+            }
+        }
+
+        .legal-card--wrapper {
+            padding: 24px 16px;
+            border-radius: 12px;
+        }
+    }
+}

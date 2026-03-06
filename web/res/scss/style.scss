@@ -59,4 +59,23 @@ body {
     .main-page--wrapper {
         margin-top: $HEADER_HEIGHT;
     }
+    .main-footer--wrapper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+        padding: 24px 40px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.35);
+
+        a {
+            color: rgba(255, 255, 255, 0.35);
+            text-decoration: none;
+            transition: color 0.2s;
+            &:hover {
+                color: $COLOR_ACCENT;
+            }
+        }
+    }
 }

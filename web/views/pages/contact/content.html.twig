@@ -35,6 +35,14 @@
                 <span class="contact-form--error" data-field="message"></span>
             </div>
 
+            <div class="contact-form--group contact-privacy--group">
+                <label class="contact-privacy--label">
+                    <input type="checkbox" id="contact-privacy" name="privacy">
+                    <span>He leído y acepto la <a href="{{ route('index/legal') }}" target="_blank" rel="noopener">Política de Privacidad</a></span>
+                </label>
+                <span class="contact-form--error" data-field="privacy"></span>
+            </div>
+
             <div class="contact-form--group contact-turnstile--wrapper">
                 <div class="cf-turnstile" data-sitekey="{{ captcha_site_key }}" data-theme="dark"></div>
                 <span class="contact-form--error" data-field="captcha"></span>

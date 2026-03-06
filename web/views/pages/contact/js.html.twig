@@ -97,6 +97,13 @@
 
         if (!validate(data)) return;
 
+        const privacyCheck = form.querySelector('[name="privacy"]');
+        if (!privacyCheck || !privacyCheck.checked) {
+            const errorEl = form.querySelector('[data-field="privacy"]');
+            if (errorEl) errorEl.textContent = 'Debes aceptar la política de privacidad.';
+            return;
+        }
+
         const captchaInput = form.querySelector('[name="cf-turnstile-response"]');
         if (!captchaInput || !captchaInput.value) {
             const errorEl = form.querySelector('[data-field="captcha"]');

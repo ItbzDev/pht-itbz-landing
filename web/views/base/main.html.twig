@@ -28,6 +28,11 @@
 
         {% include _PAGE_PATH ~ 'js.html.twig' %}
 
+        <footer class="main-footer--wrapper">
+            <span>&copy; {{ 'now'|date('Y') }} Spoons Develop</span>
+            <a href="{{ route('index/legal') }}">Política de Privacidad y Aviso Legal</a>
+        </footer>
+
     </body>
 
 </html>
