@@ -7,6 +7,7 @@ $COLOR_WHITE: #ffffff;
 body {
     background-color: $COLOR_BACKGROUND;
     color: $COLOR_TEXT;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
     .main-header--wrapper {
         background-color: $COLOR_BACKGROUND;
         position: fixed;
