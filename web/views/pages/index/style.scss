@@ -111,6 +111,29 @@
                 }
             }
 
+            .dev-company--wrapper {
+                display: flex;
+                justify-content: center;
+                margin-top: 4px;
+                margin-bottom: 4px;
+                a {
+                    display: flex;
+                    align-items: center;
+                    gap: 6px;
+                    color: lighten($COLOR_ACCENT, 10%);
+                    text-decoration: none;
+                    font-size: 13px;
+                    opacity: 0.75;
+                    transition: opacity 0.2s;
+                    &:hover {
+                        opacity: 1;
+                    }
+                    .dev-company--img {
+                        width: 200px;
+                    }
+                }
+            }
+
             .dev-abilities--content {
                 display: flex !important;
                 flex-wrap: wrap;
