@@ -155,7 +155,7 @@
         }
     }
 
-    .dev-why-spoons--wrapper {
+    .block {
         display: flex;
         align-items: center;
         justify-content: center;
@@ -168,7 +168,7 @@
         border-radius: 16px;
         padding: 40px 60px;
 
-        .dev-why-spoons--title {
+        .block--title {
             font-size: 24px;
             text-transform: uppercase;
             letter-spacing: 2.5px;
@@ -183,13 +183,22 @@
             }
         }
 
-        .dev-why-spoons--content {
+        .block--content {
             font-size: 18px;
             color: rgba(255, 255, 255, 0.8);
             p {
                 line-height: 1.75;
                 margin: 0;
                 text-align: center;
+            }
+        }
+    }
+    .dev-projects--wrapper {
+        .dev-projects--content {
+            .dev-projects--item {
+                img {
+                    width: 150px;
+                }
             }
         }
     }
