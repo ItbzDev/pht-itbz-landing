@@ -1,21 +1,21 @@
 <!doctype html>
 
-{% set _CSS_VERSION = 1 %}
+{% set _CSS_VERSION = 30 %}
 
 <html>
     <head>
-        <title>Spoons Develop</title>
+        <title>ItbzDev</title>
         <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
 		<meta name="viewport" content="width=device-width, initial-scale=1.0">
-		<meta name="application-name" content="Spoons Develop"/>
+		<meta name="application-name" content="ItbzDev"/>
 		<meta name="robots" content="noodp" />
-		<meta name="msapplication-tooltip" content="Web informativa de Spoons Develop"/>
+		<meta name="msapplication-tooltip" content="Web informativa de itbzdev"/>
 		<meta name="msapplication-starturl" content="https://spoonsdev.com"/>
 		<meta name="apple-mobile-web-app-capable" content="yes">
-        <link rel="icon" type="image/png" href="{{ res('img/favicon.png') }}"/>
+        <link rel="icon" type="image/png" sizes="32x32" href="{{ res('img/itbzdev-favicon.png') }}"/>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Sansation:wght@300;400;700&amp;display=swap" rel="stylesheet">
         <link rel="stylesheet" type="text/css" href="{{ res('css/compiled/style.css') }}?{{ _CSS_VERSION }}"/>
     </head>
 
@@ -32,8 +32,14 @@
         {% include _PAGE_PATH ~ 'js.html.twig' %}
 
         <footer class="main-footer--wrapper">
-            <span>&copy; {{ 'now'|date('Y') }} Spoons Develop</span>
-            <a href="{{ route('index/legal') }}">Política de Privacidad y Aviso Legal</a>
+            <img class="main-footer--poster" src="{{ res('img/cartel-emega.jpeg') }}" alt="Cartel del programa Emega" width="4961" height="3508" loading="lazy">
+            <div class="main-footer--meta">
+                <span>&copy; {{ 'now'|date('Y') }} ItbzDev</span>
+                <a href="{{ route('index/legal') }}">Política de Privacidad y Aviso Legal</a>
+                <a class="main-footer--linkedin" href="https://www.linkedin.com/in/iria-fern%C3%A1ndez-trabazo-034082237/" aria-label="LinkedIn de Iria Fernández Trabazo">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 2H3.55C2.69 2 2 2.68 2 3.52v16.96c0 .84.69 1.52 1.55 1.52h16.9c.86 0 1.55-.68 1.55-1.52V3.52C22 2.68 21.31 2 20.45 2ZM7.93 19H4.97V9.45h2.96V19ZM6.45 8.15a1.72 1.72 0 1 1 0-3.44 1.72 1.72 0 0 1 0 3.44ZM19 19h-2.96v-4.64c0-1.1-.02-2.52-1.54-2.52-1.54 0-1.78 1.2-1.78 2.44V19H9.76V9.45h2.84v1.3h.04a3.11 3.11 0 0 1 2.8-1.54c3 0 3.56 1.98 3.56 4.55V19Z"/></svg>
+                </a>
+            </div>
         </footer>
 
     </body>

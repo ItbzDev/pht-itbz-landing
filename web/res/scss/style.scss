@@ -1,13 +1,18 @@
-$COLOR_BACKGROUND: #18191d;
-$COLOR_TEXT: #ffffff;
+$COLOR_BACKGROUND: #ffffff;
+$COLOR_TEXT: #223631;
+$COLOR_MUTED: #496258;
+$COLOR_BORDER: #b7c9bd;
 $HEADER_HEIGHT: 150px;
-$COLOR_ACCENT: #368bc8;
+$COLOR_ACCENT: #315d49;
+$COLOR_ACCENT_LILAC: #d8efad;
+$COLOR_ACCENT_PINK: #c4e68b;
+$COLOR_SURFACE: #eaf4ed;
 $COLOR_WHITE: #ffffff;
 
 body {
     background-color: $COLOR_BACKGROUND;
     color: $COLOR_TEXT;
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-family: 'Sansation', system-ui, -apple-system, sans-serif;
     .main-header--wrapper {
         background-color: $COLOR_BACKGROUND;
         position: fixed;
@@ -16,17 +21,36 @@ body {
         width: 100%;
         z-index: 1000;
         height: $HEADER_HEIGHT;
-        border-bottom: 1px solid $COLOR_TEXT;
+        border-bottom: 1px solid rgba($COLOR_BORDER, 0.65);
         display: flex;
         align-items: center;
-        padding: 0 40px;
-        gap: 30px;
+        box-sizing: border-box;
+        padding-inline: 20px;
+        @media (min-width: 1080px) {
+            padding-inline: calc((100% - 1040px) / 2);
+        }
+        justify-content: space-between;
+        gap: 12px;
+        @media (max-width: 720px) {
+            padding-inline: 16px;
+            height: 64px;
+        }
         #spoons-logo--link {
             display: flex;
             align-items: center;
+            gap: 8px;
+            color: $COLOR_TEXT;
+            font-weight: 700;
+            text-decoration: none;
         }
         #spoons-logo {
-            max-height: 120px;
+            @media (max-width: 720px) {
+                max-width: 128px;
+            }
+            width: 190px;
+            height: auto;
+            object-fit: contain;
+            flex-shrink: 0;
         }
         #spoons-github--link {
             display: flex;
@@ -73,19 +97,51 @@ body {
     }
     .main-page--wrapper {
         margin-top: $HEADER_HEIGHT;
+        @media (max-width: 720px) {
+            margin-top: 64px;
+        }
     }
     .main-footer--wrapper {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 24px;
-        padding: 24px 40px;
-        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        display: grid;
+        justify-items: center;
+        gap: 20px;
+        padding: 28px 16px 20px;
+        background-color: $COLOR_SURFACE;
+        border-top: 1px solid $COLOR_BORDER;
         font-size: 13px;
-        color: rgba(255, 255, 255, 0.35);
+        color: $COLOR_MUTED;
+
+        .main-footer--poster {
+            display: block;
+            align-self: start;
+            width: 300px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .main-footer--meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 20px;
+            width: 100%;
+            max-width: 1040px;
+            padding-top: 16px;
+            border-top: 1px solid $COLOR_BORDER;
+        }
+
+        .main-footer--linkedin {
+            display: grid;
+            place-items: center;
+            width: 44px;
+            height: 44px;
+            color: $COLOR_ACCENT;
+        }
 
         a {
-            color: rgba(255, 255, 255, 0.35);
+            color: $COLOR_MUTED;
             text-decoration: none;
             transition: color 0.2s;
             &:hover {
@@ -106,7 +162,7 @@ body {
                 // Tipografía base
                 font-size: 17px;
                 line-height: 1.85;
-                color: rgba(255, 255, 255, 0.82);
+                color: $COLOR_MUTED;
 
                 h1, h2, h3, h4, h5, h6 {
                     color: $COLOR_TEXT;
@@ -120,7 +176,7 @@ body {
                 h2 {
                     font-size: 22px;
                     padding-bottom: 10px;
-                    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                    border-bottom: 1px solid $COLOR_BORDER;
                 }
                 h3 { font-size: 19px; }
                 h4 { font-size: 17px; }
@@ -128,18 +184,18 @@ body {
                 p { margin: 0 0 1.4em; &:last-child { margin-bottom: 0; } }
 
                 a {
-                    color: lighten($COLOR_ACCENT, 10%);
+                    color: $COLOR_ACCENT;
                     text-decoration: none;
-                    border-bottom: 1px solid rgba(54, 139, 200, 0.35);
+                    border-bottom: 1px solid rgba($COLOR_ACCENT, 0.35);
                     transition: border-color 0.2s, color 0.2s;
                     &:hover {
-                        color: lighten($COLOR_ACCENT, 20%);
-                        border-bottom-color: lighten($COLOR_ACCENT, 20%);
+                        color: darken($COLOR_ACCENT, 10%);
+                        border-bottom-color: darken($COLOR_ACCENT, 10%);
                     }
                 }
 
                 strong { color: $COLOR_TEXT; font-weight: 600; }
-                em { font-style: italic; color: rgba(255, 255, 255, 0.7); }
+                em { font-style: italic; color: $COLOR_MUTED; }
 
                 ul, ol {
                     margin: 0 0 1.4em;
@@ -154,9 +210,9 @@ body {
                     margin: 1.8em 0;
                     padding: 16px 24px;
                     border-left: 3px solid $COLOR_ACCENT;
-                    background-color: rgba(54, 139, 200, 0.07);
+                    background-color: rgba($COLOR_ACCENT, 0.07);
                     border-radius: 0 8px 8px 0;
-                    color: rgba(255, 255, 255, 0.65);
+                    color: $COLOR_MUTED;
                     font-style: italic;
                     p { margin: 0; }
                 }
@@ -164,18 +220,18 @@ body {
                 code {
                     font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
                     font-size: 0.88em;
-                    background-color: rgba(255, 255, 255, 0.08);
-                    border: 1px solid rgba(255, 255, 255, 0.12);
+                    background-color: $COLOR_SURFACE;
+                    border: 1px solid $COLOR_BORDER;
                     border-radius: 4px;
                     padding: 2px 6px;
-                    color: lighten($COLOR_ACCENT, 15%);
+                    color: $COLOR_ACCENT;
                 }
 
                 pre {
                     margin: 1.8em 0;
                     border-radius: 10px;
-                    border: 1px solid rgba(255, 255, 255, 0.12);
-                    background-color: rgba(0, 0, 0, 0.35);
+                    border: 1px solid $COLOR_BORDER;
+                    background-color: $COLOR_SURFACE;
                     overflow-x: auto;
                     code {
                         display: block;
@@ -185,7 +241,7 @@ body {
                         border-radius: 0;
                         font-size: 14px;
                         line-height: 1.7;
-                        color: rgba(255, 255, 255, 0.85);
+                        color: $COLOR_MUTED;
                         white-space: pre;
                     }
                 }
@@ -194,14 +250,14 @@ body {
                     max-width: 100%;
                     height: auto;
                     border-radius: 10px;
-                    border: 1px solid rgba(255, 255, 255, 0.1);
+                    border: 1px solid $COLOR_BORDER;
                     margin: 1.4em 0;
                     display: block;
                 }
 
                 hr {
                     border: none;
-                    border-top: 1px solid rgba(255, 255, 255, 0.1);
+                    border-top: 1px solid $COLOR_BORDER;
                     margin: 2.4em 0;
                 }
 
@@ -212,11 +268,11 @@ body {
                     font-size: 15px;
                     th, td {
                         padding: 12px 16px;
-                        border: 1px solid rgba(255, 255, 255, 0.1);
+                        border: 1px solid $COLOR_BORDER;
                         text-align: left;
                     }
                     th {
-                        background-color: rgba(255, 255, 255, 0.06);
+                        background-color: $COLOR_SURFACE;
                         color: $COLOR_TEXT;
                         font-weight: 600;
                         text-transform: uppercase;
@@ -224,7 +280,7 @@ body {
                         letter-spacing: 1px;
                     }
                     tr:hover td {
-                        background-color: rgba(255, 255, 255, 0.03);
+                        background-color: $COLOR_SURFACE;
                     }
                 }
 

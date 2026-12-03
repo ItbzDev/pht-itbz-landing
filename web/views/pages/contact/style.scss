@@ -22,7 +22,9 @@
         margin-bottom: 48px;
 
         .contact-logo {
-            height: 120px;
+            width: 240px;
+            max-width: 100%;
+            height: auto;
             margin-bottom: 20px;
         }
 
@@ -37,7 +39,7 @@
 
         .contact-subtitle {
             font-size: 17px;
-            color: rgba(255, 255, 255, 0.6);
+            color: $COLOR_MUTED;
             text-align: center;
             margin: 0;
             max-width: 520px;
@@ -47,8 +49,8 @@
 
     .contact-card--wrapper {
         width: 100%;
-        background-color: rgba(255, 255, 255, 0.05);
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        background-color: $COLOR_SURFACE;
+        border: 1px solid $COLOR_BORDER;
         border-radius: 16px;
         padding: 48px 52px;
     }
@@ -76,13 +78,13 @@
                 font-size: 13px;
                 text-transform: uppercase;
                 letter-spacing: 2px;
-                color: rgba(255, 255, 255, 0.65);
+                color: $COLOR_MUTED;
             }
 
             input,
             textarea {
-                background-color: rgba(255, 255, 255, 0.06);
-                border: 1px solid rgba(255, 255, 255, 0.18);
+                background-color: $COLOR_SURFACE;
+                border: 1px solid $COLOR_BORDER;
                 border-radius: 8px;
                 color: $COLOR_TEXT;
                 font-size: 15px;
@@ -95,23 +97,23 @@
                 box-sizing: border-box;
 
                 &::placeholder {
-                    color: rgba(255, 255, 255, 0.25);
+                    color: $COLOR_MUTED;
                 }
 
                 &:focus {
                     border-color: $COLOR_ACCENT;
-                    background-color: rgba(54, 139, 200, 0.08);
+                    background-color: rgba($COLOR_ACCENT, 0.08);
                 }
 
                 &.is-invalid {
-                    border-color: #e05c73;
+                    border-color: #a52d4a;
                     background-color: rgba(224, 92, 115, 0.06);
                 }
             }
 
             .contact-form--error {
                 font-size: 12px;
-                color: #e05c73;
+                color: #a52d4a;
                 min-height: 16px;
                 display: block;
             }
@@ -134,7 +136,7 @@
                 gap: 10px;
                 cursor: pointer;
                 font-size: 14px;
-                color: rgba(255, 255, 255, 0.65);
+                color: $COLOR_MUTED;
                 line-height: 1.5;
 
                 input[type="checkbox"] {
@@ -154,14 +156,14 @@
                         background-color: transparent;
                     }
                     &.is-invalid {
-                        outline: 2px solid #e05c73;
+                        outline: 2px solid #a52d4a;
                         border-color: transparent;
                         background-color: transparent;
                     }
                 }
 
                 a {
-                    color: lighten($COLOR_ACCENT, 10%);
+                    color: $COLOR_ACCENT;
                     text-decoration: none;
                     &:hover {
                         text-decoration: underline;
@@ -186,8 +188,8 @@
             display: inline-flex;
             align-items: center;
             gap: 10px;
-            background-color: $COLOR_ACCENT;
-            color: $COLOR_WHITE;
+            background-color: $COLOR_ACCENT_LILAC;
+            color: $COLOR_TEXT;
             border: none;
             border-radius: 8px;
             padding: 13px 32px;
@@ -198,7 +200,7 @@
             transition: background-color 0.2s, opacity 0.2s, transform 0.1s;
 
             &:hover:not(:disabled) {
-                background-color: lighten($COLOR_ACCENT, 8%);
+                background-color: $COLOR_ACCENT_PINK;
             }
 
             &:active:not(:disabled) {
@@ -214,8 +216,8 @@
                 display: none;
                 width: 16px;
                 height: 16px;
-                border: 2px solid rgba(255, 255, 255, 0.35);
-                border-top-color: #fff;
+                border: 2px solid rgba($COLOR_TEXT, 0.35);
+                border-top-color: $COLOR_TEXT;
                 border-radius: 50%;
                 animation: contact-spin 0.7s linear infinite;
             }
@@ -238,14 +240,14 @@
                 padding: 14px 20px;
                 background-color: rgba(46, 196, 110, 0.12);
                 border: 1px solid rgba(46, 196, 110, 0.35);
-                color: #2ec46e;
+                color: #207448;
             }
 
             &.is-error {
                 padding: 14px 20px;
                 background-color: rgba(224, 92, 115, 0.10);
                 border: 1px solid rgba(224, 92, 115, 0.35);
-                color: #e05c73;
+                color: #a52d4a;
             }
         }
     }
@@ -273,8 +275,8 @@
     }
 
     .contact-modal--box {
-        background-color: #23252b;
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        background-color: $COLOR_SURFACE;
+        border: 1px solid $COLOR_BORDER;
         border-radius: 16px;
         padding: 44px 40px 36px;
         max-width: 440px;
@@ -302,7 +304,7 @@
 
         .contact-modal--message {
             font-size: 15px;
-            color: rgba(255, 255, 255, 0.7);
+            color: $COLOR_MUTED;
             text-align: center;
             line-height: 1.7;
             margin: 0;
@@ -310,8 +312,8 @@
 
         .contact-modal--close {
             margin-top: 12px;
-            background-color: $COLOR_ACCENT;
-            color: $COLOR_WHITE;
+            background-color: $COLOR_ACCENT_LILAC;
+            color: $COLOR_TEXT;
             border: none;
             border-radius: 8px;
             padding: 11px 28px;
@@ -320,17 +322,17 @@
             cursor: pointer;
             transition: background-color 0.2s;
             &:hover {
-                background-color: lighten($COLOR_ACCENT, 8%);
+                background-color: $COLOR_ACCENT_PINK;
             }
         }
     }
 
     &.contact-modal--success .contact-modal--icon svg {
-        color: #2ec46e;
+        color: #207448;
     }
 
     &.contact-modal--error .contact-modal--icon svg {
-        color: #e05c73;
+        color: #a52d4a;
     }
 }
 

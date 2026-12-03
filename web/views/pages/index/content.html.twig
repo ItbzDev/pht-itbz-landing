@@ -1,133 +1,77 @@
-<div class="spoons-logo--wrapper">
-    <img id="content-spoons-logo" src="{{ res('img/spoons-logo.png') }}" alt="PHORZA"></img>
-    <div class="logo-text--wrapper">
-        Software Engineering
-    </div>
+<div class="home-opening">
+    <h1>Tu negocio no cabe en una plantilla.</h1>
+    <p>Desarrollo web y aplicaciones ajustados a las necesidades del cliente.</p>
+    <a class="home-action" href="{{ route('index/contact') }}">Enviar una consulta <span aria-hidden="true">↗</span></a>
 </div>
 
-<div class="dev-team--wrapper">
-    <div class="dev--wrapper">
+<section class="home-work" aria-labelledby="home-work-title">
+    <h2 id="home-work-title">¿Qué te gustaría resolver?</h2>
+    <ul class="home-services--overview" role="list">
+        <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 14h10m-10 3h6"/></svg>
+            <h3>Tiendas online y portfolios</h3>
+            <p>Una web para vender tus productos o mostrar tus trabajos y facilitar que te contacten.</p>
+        </li>
+        <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/><path d="M8 12h8m-8 4h6"/></svg>
+            <h3>Webs para asesorías</h3>
+            <p>Un espacio de trabajo para que el gestor pueda consultar expedientes y organizar la documentación de sus clientes.</p>
+        </li>
+        <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14h18M9 9v11m6-11v11"/></svg>
+            <h3>Aplicaciones para empresas</h3>
+            <p>Herramientas a medida para centralizar pedidos, automatizar tareas repetitivas o dejar de copiar datos entre hojas de cálculo.</p>
+        </li>
+    </ul>
+</section>
 
-        <div class="dev-photo--wrapper">
-            <img id="content-spoons-logo" src="{{ res('img/dvg.jpg') }}" alt="Daniel Vázquez García"></img>
-        </div>
+<section class="home-work home-commitments" aria-labelledby="home-commitments-title">
+    <h2 id="home-commitments-title">Cómo se desarrolla tu proyecto</h2>
+    <ul class="home-commitments--list" role="list">
+        <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-2 4-4 2 2-4z"/></svg>
+            <div><h3>Prioridades según tu presupuesto</h3><p>La propuesta distingue lo necesario para empezar de lo que puede quedar para más adelante.</p></div>
+        </li>
+        <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>
+            <div><h3>Una propuesta clara</h3><p>Antes de empezar, sabrás qué incluye el proyecto y cuánto costará.</p></div>
+        </li>
+        <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l1.5-4A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 12h8"/></svg>
+            <div><h3>Avances que puedes comentar</h3><p>Durante el desarrollo podrás revisar los avances y pedir ajustes antes de la entrega.</p></div>
+        </li>
+        <li>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m9 10 2 2 4-4M8 21h8m-4-4v4"/></svg>
+            <div><h3>Después de la entrega</h3><p>La entrega incluye una explicación de cómo usar el proyecto. El mantenimiento se puede acordar aparte.</p></div>
+        </li>
+    </ul>
+</section>
 
-
-        <div class="dev-name--wrapper">
-            <p>Daniel Vázquez García</p>
-        </div>
-
-        <div class="dev-company--wrapper">
-            <a href="https://www.classora.com/" target="_blank" rel="noopener" class="dev-current-job--link">
-                <img class="dev-company--img" src="{{ res('img/logo-classora.png') }}" alt="Classora Technologies"></img>
+<section class="home-feature" aria-labelledby="home-project-title">
+    <img src="{{ res('img/logo-mywiki-2.png') }}" alt="">
+    <div>
+        <p class="home-brand">Proyecto propio</p>
+        <h2 id="home-project-title">MyWiki</h2>
+        <p>Un sitio para guardar tus notas y guías, organizarlas por temas y consultarlas desde cualquier dispositivo.</p>
+        <a href="https://mywikiapp.com/">Visitar MyWiki <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="home-feature--gallery" aria-label="Capturas de MyWiki" role="group">
+        {% for image, label in {'wiki-list.jpeg': 'Listado de wikis', 'view-wiki.jpeg': 'Vista de una wiki', 'edit-entry-wiki.jpeg': 'Edición de una entrada'} %}
+            <a href="{{ res('img/' ~ image) }}" aria-label="Ampliar captura: {{ label }}">
+                <img src="{{ res('img/' ~ image) }}" alt="" loading="lazy">
             </a>
-        </div>
-
-        <div class="dev-linkedin--wrapper">
-            <a href="https://www.linkedin.com/in/daniel-v%C3%A1zquez-garc%C3%ADa-91959a159/" target="_blank" rel="noopener">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 11.268h-3v-5.604c0-1.337-.027-3.059-1.863-3.059-1.865 0-2.151 1.456-2.151 2.961v5.702h-3v-10h2.881v1.367h.041c.401-.761 1.381-1.563 2.844-1.563 3.042 0 3.604 2.002 3.604 4.605v5.591z"/></svg>
-                LinkedIn
-            </a>
-        </div>
-
-        <div class="dev-abilities--wrapper dev-block">
-            <div class="dev-abilities--title dev-block--title">
-                <p>En qué trabajo</p>
-            </div>
-            <div class="dev-abilities--content dev-block--content">
-                <span class="tech-badge">Ecosistemas API First</span>
-                <span class="tech-badge">Arquitectura de Microservicios</span>
-                <span class="tech-badge">Soluciones a largo plazo</span>
-                <span class="tech-badge">8+ años produciendo Software</span>
-            </div>
-        </div>
-
-        <div class="dev-about--wrapper dev-block">
-            <div class="dev-about--title dev-block--title">
-                <p>Sobre mí</p>
-            </div>
-            <div class="dev-about--content dev-block--content">
-                <p>
-                    Nacido en Monterroso, un pequeño pueblo en Lugo (Galicia, España), comencé mi carrera como ingeniero de software en 2017. Empecé construyendo pequeñas aplicaciones web y APIs, y rápidamente pasé a sistemas más complejos. A lo largo de los años, he tenido la oportunidad de trabajar en una variedad de proyectos y junto a grandes profesionales del sector, desde pequeñas startups hasta grandes empresas. Mi especialización es en la construcción de ecosistemas API-first y microservicios, con un enfoque en arquitecturas mantenibles y análisis a largo plazo. Creo que la ingeniería de software no se trata solo de escribir código, sino de resolver problemas y crear valor para los usuarios.
-                </p>
-            </div>
-        </div>
-
+        {% endfor %}
     </div>
+    <p class="home-feature--experience">Además de MyWiki, he participado en otros proyectos web, entre ellos una web para una asesoría.</p>
+</section>
 
-    <div class="dev--wrapper">
-
-        <div class="dev-photo--wrapper">
-            <img id="content-spoons-logo" src="{{ res('img/ift.jpg') }}" alt="Iria Fernández Trabazo"></img>
-        </div>
-
-        <div class="dev-name--wrapper">
-            <p>Iria Fernández Trabazo</p>
-        </div>
-
-        <div class="dev-linkedin--wrapper">
-            <a href="https://www.linkedin.com/in/iria-fern%C3%A1ndez-trabazo-034082237/" target="_blank" rel="noopener">
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-10h3v10zm-1.5-11.268c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zm13.5 11.268h-3v-5.604c0-1.337-.027-3.059-1.863-3.059-1.865 0-2.151 1.456-2.151 2.961v5.702h-3v-10h2.881v1.367h.041c.401-.761 1.381-1.563 2.844-1.563 3.042 0 3.604 2.002 3.604 4.605v5.591z"/></svg>
-                LinkedIn
-            </a>
-        </div>
-
-        <div class="dev-abilities--wrapper dev-block">
-            <div class="dev-abilities--title dev-block--title">
-                <p>En qué trabajo</p>
-            </div>
-            <div class="dev-abilities--content dev-block--content">
-                <span class="tech-badge">Aplicaciones Web</span>
-                <span class="tech-badge">Soluciones a medida</span>
-                <span class="tech-badge">Fullstack</span>
-                <span class="tech-badge">Mejorando cada día más</span>
-            </div>
-        </div>
-
-        <div class="dev-about--wrapper dev-block">
-            <div class="dev-about--title dev-block--title">
-                <p>Sobre mí</p>
-            </div>
-            <div class="dev-about--content dev-block--content">
-                <p>
-                    Nacida en Lalín, un pueblo en Pontevedra (Galicia, España), tuve mi primera toma de contacto con la programación a los 17 años y ya me gustó. Aunque la vida me llevó por otros caminos, acabé dedicándome a ello y ahora solo tengo ganas de seguir aprendiendo y creciendo como desarrolladora.
-                </p>
-            </div>
+<section class="home-person" aria-labelledby="home-person-title">
+    <img src="{{ res('img/ift.jpg') }}" alt="Iria Fernández Trabazo" loading="lazy">
+    <div>
+        <h2 id="home-person-title">Hola, soy Iria.</h2>
+        <p>Soy desarrolladora y trabajo en remoto desde Taboada, Lugo. No necesitas traer un plan cerrado: podemos empezar por lo que te gustaría cambiar.</p>
+        <div class="home-links">
+            <a class="home-action" href="{{ route('index/contact') }}">Hablemos <span aria-hidden="true">↗</span></a>
         </div>
     </div>
-</div>
-
-<div class="dev-projects--wrapper block">
-    <div class="dev-projects--title block--title">
-        <p>Nuestros proyectos</p>
-    </div>
-    <div class="dev-projects--content block--content">
-        <div class="dev-projects--item">
-            <a target="_blank" rel="noopener" href="https://mywikiapp.com/">
-                <img id="mywiki-project--logo" src="{{ res('img/logo-mywiki.png') }}" alt="MyWiki"></img>
-            </a>
-        </div>
-    </div>
-</div>
-
-<div class="dev-why-spoons--wrapper block">
-    <div class="dev-why-spoons--title block--title">
-        <p>¿Por qué Spoons Develop?</p>
-    </div>
-    <div class="dev-why-spoons--content block--content">
-        <p>
-            Al abuelo de Daniel le llamaban "El Cucharillas" en Monterroso porque tenía dos cucharas de madera como decoración en su bar. Este nombre es un homenaje a él, y al hecho de que siempre hemos sido "cucharillas" en el mundo de la ingeniería de software: herramientas que remueven los problemas y ayudan a otros a alcanzar sus objetivos.
-        </p>
-    </div>
-</div>
-
-<div class="dev-why-spoons--wrapper block">
-    <div class="dev-why-spoons--title block--title">
-        <p>¿Dónde estamos?</p>
-    </div>
-    <div class="dev-why-spoons--content block--content">
-        <p>
-            Somos dos desarrolladores asentados en <strong>Taboada</strong>, un pequeño pueblo de Lugo (Galicia, España). Trabajamos de forma remota desde aquí todo el mundo.
-        </p>
-    </div>
-</div>
+</section>
